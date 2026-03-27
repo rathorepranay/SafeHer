@@ -1,0 +1,17 @@
+{
+  "name": "backend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SafeHer Flask backend for route optimization",
+  "scripts": {
+    "dev": "python -m flask --app app run",
+    "start": "python app.py",
+    "bundle": "python offline_data_bundler.py",
+    "generate-data": "python generate_india_data.py"
+  },
+  "keywords": [
+    "safety",
+    "routing",
+    "women"
+  ]
+}

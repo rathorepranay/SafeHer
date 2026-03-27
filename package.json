@@ -1,0 +1,29 @@
+{
+  "name": "safeher-monorepo",
+  "version": "1.0.0",
+  "description": "SafeHer - Women's Safety Navigation App",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  },
+  "keywords": [
+    "safety",
+    "navigation",
+    "women",
+    "react",
+    "react-native"
+  ],
+  "devDependencies": {
+    "pnpm": "^8.0.0"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "^55.0.6",
+    "react-native-web": "^0.21.2"
+  }
+}

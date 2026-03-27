@@ -1,0 +1,48 @@
+﻿_id,Sl No,Districts/Units,IPC/BNS Crimes,SLL Crimes
+1,,Commissionerates,,
+2,1,Bengaluru City,37181,19291
+3,2,Mysuru City,2224,1040
+4,3,Hubballi Dharwad City,1488,1160
+5,4,Mangaluru City,2278,1205
+6,5,Belagavi City,1655,652
+7,6,Kalaburagi City,1730,1010
+8,,Central Range,,
+9,1,Bengaluru Dist,6433,1187
+10,2,Bengaluru South,3644,936
+11,3,Tumakuru,5961,2509
+12,4,Kolar,2245,505
+13,5,Chickballapura,2542,1619
+14,6,K.G.F,782,360
+15,,Eastern Range,,
+16,1,Chitradurga,4098,1740
+17,2,Davanagere,3385,1386
+18,3,Shivamogga,4840,2155
+19,4,Haveri,2406,1155
+20,,Western Range,,
+21,1,Dakshina Kannada,1816,417
+22,2,Udupi,2249,752
+23,3,Chikkamagaluru,2722,1488
+24,4,Uttara Kannada,2334,1596
+25,,Northern Range,,
+26,1,Belagavi Dist,4535,2059
+27,2,Bagalkot,2208,1362
+28,3,Vijayapur,3062,1992
+29,4,Dharwad,1016,625
+30,5,Gadag,1043,1225
+31,,North Eastern Range,,
+32,1,Kalaburagi,2683,1025
+33,2,Bidar,3054,1172
+34,3,Yadgir,1622,1093
+35,,Southern Range,,
+36,1,Mysuru Dist,4952,912
+37,2,Mandya,4780,1150
+38,3,Chamarajanagar,2068,844
+39,4,Hassan,4781,1366
+40,5,Kodagu,1724,600
+41,,Ballari Range,,
+42,1,Ballari,1924,1961
+43,2,Koppal,1945,1255
+44,3,Raichur,2813,1458
+45,4,Vijayanagara,1781,1467
+46,,Karnataka Railways,662,138
+47,,STATE,138666,63867
