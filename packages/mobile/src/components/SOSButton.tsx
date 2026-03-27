@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   View,
   StyleSheet,
@@ -7,18 +7,24 @@ import {
   Modal,
   Alert,
   ActivityIndicator,
-} from 'react-native';
-import { colors, spacing, typography, elevation } from '@safeher/shared/theme';
+} from "react-native";
+import { colors, spacing, typography, elevation } from "@safeher/shared/theme";
 
 interface SOSButtonProps {
   onPress: () => void;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   isActive?: boolean;
   loading?: boolean;
   style?: any;
 }
 
-export const SOSButton = ({ onPress, size = 'lg', isActive = false, loading = false, style }: SOSButtonProps) => {
+export const SOSButton = ({
+  onPress,
+  size = "lg",
+  isActive = false,
+  loading = false,
+  style,
+}: SOSButtonProps) => {
   const sizeConfig = {
     sm: { width: 50, height: 50, fontSize: 24 },
     md: { width: 60, height: 60, fontSize: 28 },
@@ -46,7 +52,9 @@ export const SOSButton = ({ onPress, size = 'lg', isActive = false, loading = fa
       {loading ? (
         <ActivityIndicator size="small" color={colors.onError} />
       ) : (
-        <Text style={[styles.buttonText, { fontSize: config.fontSize }]}>SOS</Text>
+        <Text style={[styles.buttonText, { fontSize: config.fontSize }]}>
+          SOS
+        </Text>
       )}
     </TouchableOpacity>
   );
@@ -79,7 +87,12 @@ export const SOSActiveModal = ({
       <View style={styles.modalOverlay}>
         <View style={styles.modalContent}>
           {/* Animated SOS Indicator */}
-          <View style={[styles.sosIndicator, isLoading && styles.sosIndicatorAnimate]}>
+          <View
+            style={[
+              styles.sosIndicator,
+              isLoading && styles.sosIndicatorAnimate,
+            ]}
+          >
             <Text style={styles.sosText}>SOS</Text>
           </View>
 
@@ -137,8 +150,8 @@ export const SOSActiveModal = ({
 const styles = StyleSheet.create({
   button: {
     borderRadius: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     ...elevation.xl,
     shadowColor: colors.error,
     shadowOffset: { width: 0, height: 4 },
@@ -147,21 +160,21 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: colors.onError,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     letterSpacing: 1,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "rgba(0, 0, 0, 0.7)",
+    justifyContent: "center",
+    alignItems: "center",
   },
   modalContent: {
     backgroundColor: colors.surface,
     borderRadius: 16,
     padding: spacing.xl,
-    alignItems: 'center',
-    width: '85%',
+    alignItems: "center",
+    width: "85%",
     maxWidth: 350,
     ...elevation.xl,
   },
@@ -170,8 +183,8 @@ const styles = StyleSheet.create({
     height: 120,
     borderRadius: 60,
     backgroundColor: colors.error,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: spacing.lg,
   },
   sosIndicatorAnimate: {
@@ -179,42 +192,42 @@ const styles = StyleSheet.create({
   },
   sosText: {
     fontSize: 48,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: colors.onError,
     letterSpacing: 3,
   },
   modalTitle: {
     fontSize: typography.titleLarge.fontSize,
-    fontWeight: '700',
+    fontWeight: "700",
     color: colors.error,
     marginBottom: spacing.lg,
-    textAlign: 'center',
+    textAlign: "center",
   },
   statusContainer: {
-    width: '100%',
+    width: "100%",
     backgroundColor: colors.errorContainer,
     borderRadius: 12,
     padding: spacing.lg,
     marginBottom: spacing.lg,
   },
   statusItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: spacing.md,
   },
   statusLabel: {
     fontSize: typography.bodySmall.fontSize,
     color: colors.onErrorContainer,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   statusValue: {
     fontSize: typography.labelLarge.fontSize,
-    fontWeight: '700',
+    fontWeight: "700",
     color: colors.error,
   },
   locationContainer: {
-    width: '100%',
+    width: "100%",
     backgroundColor: colors.surfaceLight,
     borderRadius: 12,
     padding: spacing.md,
@@ -224,19 +237,19 @@ const styles = StyleSheet.create({
     fontSize: typography.bodySmall.fontSize,
     color: colors.textSecondary,
     marginBottom: spacing.xs,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   locationText: {
     fontSize: typography.bodyLarge.fontSize,
     color: colors.textPrimary,
-    fontWeight: '600',
-    fontFamily: 'monospace',
+    fontWeight: "600",
+    fontFamily: "monospace",
   },
   warningBox: {
-    width: '100%',
-    backgroundColor: colors.warningContainer || '#FFF3CD',
+    width: "100%",
+    backgroundColor: colors.warningContainer || "#FFF3CD",
     borderLeftWidth: 4,
-    borderLeftColor: colors.warning || '#FF9800',
+    borderLeftColor: colors.warning || "#FF9800",
     borderRadius: 8,
     padding: spacing.md,
     marginBottom: spacing.lg,
@@ -247,12 +260,12 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   cancelButton: {
-    width: '100%',
+    width: "100%",
     paddingVertical: spacing.lg,
     backgroundColor: colors.error,
     borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: spacing.md,
   },
   buttonDisabled: {
@@ -261,13 +274,13 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     color: colors.onError,
     fontSize: typography.labelLarge.fontSize,
-    fontWeight: '700',
+    fontWeight: "700",
     letterSpacing: 0.5,
   },
   emergencyText: {
     fontSize: 12,
     color: colors.textSecondary,
-    fontStyle: 'italic',
-    textAlign: 'center',
+    fontStyle: "italic",
+    textAlign: "center",
   },
 });

@@ -3,9 +3,9 @@
  * Handles emergency alert triggering and emergency contact management
  */
 
-const API_ENDPOINT = process.env.REACT_APP_API_URL || 'http://localhost:5000';
-const CONTACTS_STORAGE_KEY = '@safeher_emergency_contacts_web';
-const ACTIVE_SOS_KEY = '@safeher_active_sos_web';
+const API_ENDPOINT = process.env.REACT_APP_API_URL || "http://localhost:5000";
+const CONTACTS_STORAGE_KEY = "@safeher_emergency_contacts_web";
+const ACTIVE_SOS_KEY = "@safeher_active_sos_web";
 
 class SOSService {
   /**
@@ -16,7 +16,7 @@ class SOSService {
       const stored = localStorage.getItem(CONTACTS_STORAGE_KEY);
       return stored ? JSON.parse(stored) : [];
     } catch (error) {
-      console.error('Error loading emergency contacts:', error);
+      console.error("Error loading emergency contacts:", error);
       return [];
     }
   }
@@ -27,14 +27,11 @@ class SOSService {
   async saveEmergencyContact(contact) {
     try {
       const existing = await this.getEmergencyContacts();
-      const updated = [
-        ...existing.filter((c) => c.id !== contact.id),
-        contact,
-      ];
+      const updated = [...existing.filter((c) => c.id !== contact.id), contact];
       localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(updated));
       return contact;
     } catch (error) {
-      throw new Error('Failed to save emergency contact');
+      throw new Error("Failed to save emergency contact");
     }
   }
 
@@ -47,18 +44,23 @@ class SOSService {
       const updated = existing.filter((c) => c.id !== contactId);
       localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(updated));
     } catch (error) {
-      throw new Error('Failed to delete emergency contact');
+      throw new Error("Failed to delete emergency contact");
     }
   }
 
   /**
    * Trigger SOS alert with Twilio SMS notifications
    */
-  async triggerSOS(location, emergencyContacts, incidentType = 'other', message = '') {
+  async triggerSOS(
+    location,
+    emergencyContacts,
+    incidentType = "other",
+    message = "",
+  ) {
     try {
       if (emergencyContacts.length === 0) {
         throw new Error(
-          'No emergency contacts configured. Please add at least one contact.'
+          "No emergency contacts configured. Please add at least one contact.",
         );
       }
 
@@ -66,14 +68,14 @@ class SOSService {
 
       // Send to backend
       const response = await fetch(`${API_ENDPOINT}/api/sos/trigger`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           location: { lat: location.lat, lng: location.lng },
-          incidentType: incidentType || 'other',
-          message: message || 'Emergency SOS activated',
+          incidentType: incidentType || "other",
+          message: message || "Emergency SOS activated",
           emergencyContacts: emergencyContacts.map((c) => ({
             name: c.name,
             phone: c.phone,
@@ -83,7 +85,7 @@ class SOSService {
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || 'Failed to trigger SOS');
+        throw new Error(error.message || "Failed to trigger SOS");
       }
 
       const data = await response.json();
@@ -95,7 +97,7 @@ class SOSService {
         incidentType,
         message,
         emergencyContacts,
-        status: 'active',
+        status: "active",
         smsSent: data.smsSent || 0,
         smsFailed: data.smsFailed || 0,
         smsResults: data.smsResults || {},
@@ -116,16 +118,16 @@ class SOSService {
   async resolveSOS(alertId) {
     try {
       const response = await fetch(`${API_ENDPOINT}/api/sos/resolve`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({ alertId }),
       });
 
       if (!response.ok) {
         const error = await response.json();
-        throw new Error(error.message || 'Failed to resolve SOS');
+        throw new Error(error.message || "Failed to resolve SOS");
       }
 
       // Remove from local storage
@@ -143,7 +145,7 @@ class SOSService {
       const alert = localStorage.getItem(ACTIVE_SOS_KEY);
       return alert ? JSON.parse(alert) : null;
     } catch (error) {
-      console.error('Error getting active SOS alert:', error);
+      console.error("Error getting active SOS alert:", error);
       return null;
     }
   }
@@ -153,21 +155,24 @@ class SOSService {
    */
   async checkSMSStatus(alertId) {
     try {
-      const response = await fetch(`${API_ENDPOINT}/api/sos/status/${alertId}`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
+      const response = await fetch(
+        `${API_ENDPOINT}/api/sos/status/${alertId}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       if (!response.ok) {
-        throw new Error('Failed to check SMS status');
+        throw new Error("Failed to check SMS status");
       }
 
       const data = await response.json();
       return data.alert;
     } catch (error) {
-      console.error('Error checking SMS status:', error);
+      console.error("Error checking SMS status:", error);
       throw error;
     }
   }

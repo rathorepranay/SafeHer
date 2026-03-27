@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   StyleSheet,
@@ -7,24 +7,34 @@ import {
   Alert,
   TextInput,
   FlatList,
-} from 'react-native';
-import { colors, spacing, borderRadius, typography } from '@safeher/shared/theme';
-import { useSOS } from '@context/SOSContext';
-import { Button, Card } from '@components';
-import { EmergencyContact } from '@safeher/shared';
+} from "react-native";
+import {
+  colors,
+  spacing,
+  borderRadius,
+  typography,
+} from "@safeher/shared/theme";
+import { useSOS } from "@context/SOSContext";
+import { Button, Card } from "@components";
+import { EmergencyContact } from "@safeher/shared";
 
 export default function SOSScreen() {
-  const { emergencyContacts, addEmergencyContact, removeEmergencyContact, isLoading } = useSOS();
+  const {
+    emergencyContacts,
+    addEmergencyContact,
+    removeEmergencyContact,
+    isLoading,
+  } = useSOS();
   const [showAddForm, setShowAddForm] = useState(false);
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    relationship: '',
+    name: "",
+    phone: "",
+    relationship: "",
   });
 
   const handleAddContact = () => {
     if (!formData.name.trim() || !formData.phone.trim()) {
-      Alert.alert('Error', 'Please fill in name and phone number');
+      Alert.alert("Error", "Please fill in name and phone number");
       return;
     }
 
@@ -37,29 +47,32 @@ export default function SOSScreen() {
     };
 
     addEmergencyContact(contact);
-    setFormData({ name: '', phone: '', relationship: '' });
+    setFormData({ name: "", phone: "", relationship: "" });
     setShowAddForm(false);
-    Alert.alert('Success', `${contact.name} added as emergency contact`);
+    Alert.alert("Success", `${contact.name} added as emergency contact`);
   };
 
   const handleRemoveContact = (contactId: string) => {
     Alert.alert(
-      'Remove Contact',
-      'Are you sure you want to remove this emergency contact?',
+      "Remove Contact",
+      "Are you sure you want to remove this emergency contact?",
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Remove',
-          style: 'destructive',
+          text: "Remove",
+          style: "destructive",
           onPress: () => removeEmergencyContact(contactId),
         },
-      ]
+      ],
     );
   };
 
   return (
     <View style={styles.container}>
-      <ScrollView style={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Header */}
         <Card variant="info" padding="lg" style={styles.headerCard}>
           <Text style={styles.headerTitle}>🚨 Emergency Contacts</Text>
@@ -83,16 +96,18 @@ export default function SOSScreen() {
             <FlatList
               scrollEnabled={false}
               data={emergencyContacts}
-              keyExtractor={item => item.id}
+              keyExtractor={(item) => item.id}
               renderItem={({ item }) => (
                 <View style={styles.contactItem}>
                   <View style={styles.contactInfo}>
                     <Text style={styles.contactName}>
-                      {item.name} {item.isPrimary ? '⭐' : ''}
+                      {item.name} {item.isPrimary ? "⭐" : ""}
                     </Text>
                     <Text style={styles.contactPhone}>{item.phone}</Text>
                     {item.relationship && (
-                      <Text style={styles.contactRelationship}>{item.relationship}</Text>
+                      <Text style={styles.contactRelationship}>
+                        {item.relationship}
+                      </Text>
                     )}
                   </View>
                   <Button
@@ -117,7 +132,7 @@ export default function SOSScreen() {
               placeholder="Full Name"
               placeholderTextColor={colors.textSecondary}
               value={formData.name}
-              onChangeText={text => setFormData({ ...formData, name: text })}
+              onChangeText={(text) => setFormData({ ...formData, name: text })}
             />
 
             <TextInput
@@ -126,7 +141,7 @@ export default function SOSScreen() {
               placeholderTextColor={colors.textSecondary}
               value={formData.phone}
               keyboardType="phone-pad"
-              onChangeText={text => setFormData({ ...formData, phone: text })}
+              onChangeText={(text) => setFormData({ ...formData, phone: text })}
             />
 
             <TextInput
@@ -134,7 +149,9 @@ export default function SOSScreen() {
               placeholder="Relationship (optional)"
               placeholderTextColor={colors.textSecondary}
               value={formData.relationship}
-              onChangeText={text => setFormData({ ...formData, relationship: text })}
+              onChangeText={(text) =>
+                setFormData({ ...formData, relationship: text })
+              }
             />
 
             <View style={styles.formButtons}>
@@ -173,10 +190,12 @@ export default function SOSScreen() {
         <Card variant="default" padding="lg" style={styles.infoCard}>
           <Text style={styles.infoTitle}>💡 How SOS Works</Text>
           <Text style={styles.infoText}>
-            1. Add at least one emergency contact{'\n'}
-            2. In case of emergency, press the SOS button on the main screen{'\n'}
-            3. Your location and incident details will be sent to all contacts{'\n'}
-            4. Contacts will receive notifications with your location{'\n'}
+            1. Add at least one emergency contact{"\n"}
+            2. In case of emergency, press the SOS button on the main screen
+            {"\n"}
+            3. Your location and incident details will be sent to all contacts
+            {"\n"}
+            4. Contacts will receive notifications with your location{"\n"}
             5. Press "Cancel SOS" when the emergency is over
           </Text>
         </Card>
@@ -185,10 +204,10 @@ export default function SOSScreen() {
         <Card variant="outlined" padding="lg" style={styles.warningCard}>
           <Text style={styles.warningTitle}>⚠️ Important</Text>
           <Text style={styles.warningText}>
-            • Keep emergency contacts updated with correct phone numbers{'\n'}
-            • Test SOS with contacts before actual emergency{'\n'}
-            • Ensure location services are enabled{'\n'}
-            • In immediate danger, call local police (100 in India)
+            • Keep emergency contacts updated with correct phone numbers{"\n"}•
+            Test SOS with contacts before actual emergency{"\n"}• Ensure
+            location services are enabled{"\n"}• In immediate danger, call local
+            police (100 in India)
           </Text>
         </Card>
       </ScrollView>
@@ -223,12 +242,12 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: typography.titleMedium.fontSize,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.textPrimary,
     marginBottom: spacing.md,
   },
   emptyState: {
-    alignItems: 'center',
+    alignItems: "center",
     paddingVertical: spacing.xl,
   },
   emptyStateIcon: {
@@ -238,12 +257,12 @@ const styles = StyleSheet.create({
   emptyStateText: {
     fontSize: typography.bodySmall.fontSize,
     color: colors.textSecondary,
-    textAlign: 'center',
+    textAlign: "center",
   },
   contactItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: colors.outline,
@@ -254,7 +273,7 @@ const styles = StyleSheet.create({
   },
   contactName: {
     fontSize: typography.bodyLarge.fontSize,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.textPrimary,
     marginBottom: spacing.xs,
   },
@@ -266,14 +285,14 @@ const styles = StyleSheet.create({
   contactRelationship: {
     fontSize: 12,
     color: colors.textSecondary,
-    fontStyle: 'italic',
+    fontStyle: "italic",
   },
   formCard: {
     marginBottom: spacing.lg,
   },
   formTitle: {
     fontSize: typography.titleMedium.fontSize,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.textPrimary,
     marginBottom: spacing.lg,
   },
@@ -288,7 +307,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   formButtons: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginTop: spacing.lg,
   },
   addButton: {
@@ -300,7 +319,7 @@ const styles = StyleSheet.create({
   },
   infoTitle: {
     fontSize: typography.labelLarge.fontSize,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.primary,
     marginBottom: spacing.md,
   },
@@ -316,7 +335,7 @@ const styles = StyleSheet.create({
   },
   warningTitle: {
     fontSize: typography.labelLarge.fontSize,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.error,
     marginBottom: spacing.md,
   },

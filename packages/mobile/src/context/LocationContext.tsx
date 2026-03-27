@@ -1,5 +1,11 @@
-import React, { createContext, useState, useCallback, useContext, useEffect } from 'react';
-import { GeoPoint } from '@safeher/shared';
+import React, {
+  createContext,
+  useState,
+  useCallback,
+  useContext,
+  useEffect,
+} from "react";
+import { GeoPoint } from "@safeher/shared";
 
 export interface LocationContextType {
   currentLocation: GeoPoint | null;
@@ -13,7 +19,7 @@ export interface LocationContextType {
 }
 
 const LocationContext = createContext<LocationContextType | undefined>(
-  undefined
+  undefined,
 );
 
 export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -34,7 +40,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({
       return true;
     } catch (error) {
       const errorMsg =
-        error instanceof Error ? error.message : 'Permission request failed';
+        error instanceof Error ? error.message : "Permission request failed";
       setLocationError(errorMsg);
       return false;
     }
@@ -56,9 +62,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({
       };
     } catch (error) {
       const errorMsg =
-        error instanceof Error
-          ? error.message
-          : 'Failed to get location';
+        error instanceof Error ? error.message : "Failed to get location";
       setLocationError(errorMsg);
       return null;
     }
@@ -77,9 +81,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsTracking(true);
     } catch (error) {
       const errorMsg =
-        error instanceof Error
-          ? error.message
-          : 'Failed to start tracking';
+        error instanceof Error ? error.message : "Failed to start tracking";
       setLocationError(errorMsg);
     }
   }, [hasPermission, requestPermission]);
@@ -119,7 +121,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useLocation = (): LocationContextType => {
   const context = useContext(LocationContext);
   if (!context) {
-    throw new Error('useLocation must be used within LocationProvider');
+    throw new Error("useLocation must be used within LocationProvider");
   }
   return context;
 };

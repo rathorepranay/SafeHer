@@ -1,24 +1,26 @@
 # SOS Implementation Summary - Mobile & Web
 
 ## Overview
+
 Both mobile (React Native) and web (React) apps now support real Twilio SMS notifications for emergency SOS alerts.
 
 ## Comparison
 
-| Feature | Mobile | Web |
-|---------|--------|-----|
-| **Language** | TypeScript | JavaScript |
-| **Storage** | AsyncStorage | localStorage |
-| **State Mgmt** | Custom (hooks) | React Context |
-| **UI Framework** | React Native | React DOM + react-leaflet |
-| **Sensor Access** | GPS, accelerometer | Browser geolocation |
-| **Background SMS** | Yes (push notifications) | No (browser limitation) |
-| **Time of Day** | Auto-detected | Toggle in UI |
-| **Safety POIs** | Cached locally + Overpass | Overpass API only |
+| Feature            | Mobile                    | Web                       |
+| ------------------ | ------------------------- | ------------------------- |
+| **Language**       | TypeScript                | JavaScript                |
+| **Storage**        | AsyncStorage              | localStorage              |
+| **State Mgmt**     | Custom (hooks)            | React Context             |
+| **UI Framework**   | React Native              | React DOM + react-leaflet |
+| **Sensor Access**  | GPS, accelerometer        | Browser geolocation       |
+| **Background SMS** | Yes (push notifications)  | No (browser limitation)   |
+| **Time of Day**    | Auto-detected             | Toggle in UI              |
+| **Safety POIs**    | Cached locally + Overpass | Overpass API only         |
 
 ## Shared Backend (Flask)
 
 ### Endpoints
+
 ```
 POST   /api/sos/trigger           - Trigger SOS with Twilio SMS
 POST   /api/sos/resolve           - Resolve active alert
@@ -27,6 +29,7 @@ GET    /api/sos/active            - Get all active alerts (admin)
 ```
 
 ### Twilio Integration (sms_service.py)
+
 ```python
 # Configuration (.env)
 TWILIO_ACCOUNT_SID=ACxxxxx
@@ -42,6 +45,7 @@ SMSService.validate_phone_number()  # Validate format
 ## Mobile Implementation
 
 ### Files
+
 ```
 packages/mobile/src/
 ├── services/sos.ts              - SOS service
@@ -50,6 +54,7 @@ packages/mobile/src/
 ```
 
 ### Key Features
+
 - ✅ Offline-first routing with local SQLite cache
 - ✅ Auto-detect GPS location
 - ✅ Background sync for offline data
@@ -59,22 +64,23 @@ packages/mobile/src/
 - ✅ Incident types: harassment, accident, suspicious_activity, other
 
 ### Usage
+
 ```typescript
-import SOSService from '@safeher/sos';
+import SOSService from "@safeher/sos";
 
 // Add contact
 await SOSService.saveEmergencyContact({
-  id: 'contact_1',
-  name: 'Mom',
-  phone: '+91XXXXXXXXXX'
+  id: "contact_1",
+  name: "Mom",
+  phone: "+91XXXXXXXXXX",
 });
 
 // Trigger SOS
 const alert = await SOSService.triggerSOS(
-  location,           // { lat, lng }
-  emergencyContacts,  // Array of contacts
-  'harassment',       // Incident type
-  'Help needed'       // Message
+  location, // { lat, lng }
+  emergencyContacts, // Array of contacts
+  "harassment", // Incident type
+  "Help needed", // Message
 );
 
 // Check SMS status
@@ -82,6 +88,7 @@ const status = await SOSService.checkSMSStatus(alert.id);
 ```
 
 ### SMS Delivery Status
+
 ```javascript
 {
   "smsSent": 2,
@@ -103,6 +110,7 @@ const status = await SOSService.checkSMSStatus(alert.id);
 ## Web Implementation
 
 ### Files
+
 ```
 packages/web/src/
 ├── services/sos.js              - SOS service
@@ -112,6 +120,7 @@ packages/web/src/
 ```
 
 ### Key Features
+
 - ✅ Emergency contact management UI
 - ✅ SOS modal with 2 tabs (Contacts + Trigger)
 - ✅ Real-time SMS delivery status
@@ -122,6 +131,7 @@ packages/web/src/
 - ✅ Responsive modal design
 
 ### Usage
+
 ```javascript
 import { useSOSContext } from '../hooks/useSOS';
 
@@ -153,12 +163,15 @@ function MyComponent() {
 ```
 
 ### SOS Modal
+
 **Tab 1: Contacts Management**
+
 - Add new contact (name + phone)
 - List saved contacts
 - Delete contact button
 
 **Tab 2: Trigger SOS**
+
 - Location display
 - Incident type dropdown
 - Custom message textarea (160 char)
@@ -169,32 +182,39 @@ function MyComponent() {
 ## Differences in Implementation
 
 ### 1. **State Management**
+
 - **Mobile**: Custom hooks with state lifting
 - **Web**: React Context for global state
 
 ### 2. **Storage**
+
 - **Mobile**: AsyncStorage (React Native)
 - **Web**: localStorage (browser)
 
 ### 3. **Location**
+
 - **Mobile**: GPS sensor (Expo.Location)
 - **Web**: Browser Geolocation API
 
 ### 4. **UI/UX**
+
 - **Mobile**: Navigation screens + inline buttons
 - **Web**: Modal popup + map button overlay
 
 ### 5. **Background Operations**
+
 - **Mobile**: Can run in background, send push notifications
 - **Web**: Foreground only (tab active), no push notifications
 
 ### 6. **Phone Number Storage**
+
 - **Mobile**: In app (AsyncStorage)
 - **Web**: In browser (localStorage)
 
 ## Shared Code (Future Optimization)
 
 These could be moved to `@safeher/shared` for true code reuse:
+
 ```typescript
 // Shared interfaces
 export interface EmergencyContact {
@@ -210,7 +230,7 @@ export interface SOSAlert {
   incidentType: string;
   message: string;
   emergencyContacts: EmergencyContact[];
-  status: 'active' | 'resolved';
+  status: "active" | "resolved";
   smsSent?: number;
   smsFailed?: number;
 }
@@ -218,8 +238,8 @@ export interface SOSAlert {
 // Shared validation
 export function validatePhoneNumber(phone: string): boolean {
   if (!phone) return false;
-  const clean = phone.replace(/[+ \-]/g, '');
-  return phone.startsWith('+') && clean.length >= 10 && clean.length <= 15;
+  const clean = phone.replace(/[+ \-]/g, "");
+  return phone.startsWith("+") && clean.length >= 10 && clean.length <= 15;
 }
 ```
 
@@ -245,6 +265,7 @@ export function validatePhoneNumber(phone: string): boolean {
 ## Deployment Checklist
 
 ### Backend
+
 - [ ] Set Twilio credentials in production `.env`
 - [ ] Enable HTTPS only (for production)
 - [ ] Add rate limiting to `/api/sos/trigger`
@@ -253,6 +274,7 @@ export function validatePhoneNumber(phone: string): boolean {
 - [ ] Configure database for alert persistence
 
 ### Mobile
+
 - [ ] Add Twilio phone number to app signup flow
 - [ ] Configure automatic emergency contact sync
 - [ ] Test GPS location in airplane mode (offline)
@@ -260,6 +282,7 @@ export function validatePhoneNumber(phone: string): boolean {
 - [ ] Test background SOS triggering
 
 ### Web
+
 - [ ] Set `REACT_APP_API_URL` in production build
 - [ ] Test on mobile browsers (iOS Safari, Android Chrome)
 - [ ] Add service worker for offline capability
@@ -285,12 +308,14 @@ export function validatePhoneNumber(phone: string): boolean {
 ## Security Considerations
 
 ✅ **Implemented**
+
 - Phone number validation
 - Location only via public Google Maps
 - Credentials in server .env only
 - API endpoint protection
 
 ⚠️ **TODO**
+
 - Add rate limiting (prevent abuse)
 - Add authentication to SOS endpoints
 - Encrypt emergency contact backup
@@ -300,6 +325,7 @@ export function validatePhoneNumber(phone: string): boolean {
 ## Monitoring & Logging
 
 Recommended metrics:
+
 - SOS triggers per day
 - SMS delivery success rate
 - Average SMS delivery time

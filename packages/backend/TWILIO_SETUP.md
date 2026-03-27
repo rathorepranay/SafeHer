@@ -1,11 +1,13 @@
 # SOS/Emergency Alert System - Twilio Integration
 
 ## Overview
+
 The SOS functionality has been upgraded to use **Twilio** for real SMS notifications to emergency contacts. The mock implementation has been replaced with production-ready code.
 
 ## How It Works
 
 ### Mobile App (React Native)
+
 1. User triggers SOS from the app with current location
 2. App sends request to backend with:
    - Current location (lat/lng)
@@ -14,6 +16,7 @@ The SOS functionality has been upgraded to use **Twilio** for real SMS notificat
    - Emergency contacts list
 
 ### Backend (Flask)
+
 1. Backend receives SOS trigger request
 2. Generates unique alert ID
 3. **Sends SMS to each emergency contact via Twilio** ← NEW
@@ -21,6 +24,7 @@ The SOS functionality has been upgraded to use **Twilio** for real SMS notificat
 5. Stores active alert for tracking
 
 ### Emergency Contact
+
 1. Receives SMS with:
    - SafeHer emergency alert indicator
    - Incident type
@@ -31,18 +35,21 @@ The SOS functionality has been upgraded to use **Twilio** for real SMS notificat
 ## Setup Instructions
 
 ### 1. Create Twilio Account
+
 - Go to [twilio.com](https://www.twilio.com)
 - Sign up for free account
 - Get your **Account SID** and **Auth Token** from Dashboard
 - Purchase or verify a phone number for sending SMS
 
 ### 2. Install Twilio Package
+
 ```bash
 cd packages/backend
 pip install -r requirements.txt  # Already includes twilio==9.0.0
 ```
 
 ### 3. Configure Environment Variables
+
 Copy `.env.example` to `.env` and fill in your Twilio credentials:
 
 ```bash
@@ -51,6 +58,7 @@ cp .env.example .env
 ```
 
 Edit `.env`:
+
 ```
 TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxx
 TWILIO_AUTH_TOKEN=your_auth_token_here
@@ -58,17 +66,20 @@ TWILIO_FROM_NUMBER=+1234567890
 ```
 
 ### 4. Start Backend Server
+
 ```bash
 cd packages/backend
 python app_enhanced.py
 ```
 
 The server will log:
+
 ```
 [INFO] Twilio SMS service initialized successfully
 ```
 
 If Twilio isn't configured, it logs:
+
 ```
 [WARNING] Twilio credentials not fully configured. SMS will not be sent.
 ```
@@ -76,14 +87,16 @@ If Twilio isn't configured, it logs:
 ## API Endpoint
 
 ### POST `/api/sos/trigger`
+
 Triggers SOS alert and sends SMS to emergency contacts
 
 **Request:**
+
 ```json
 {
   "location": {
     "lat": 28.6139,
-    "lng": 77.2090
+    "lng": 77.209
   },
   "incidentType": "harassment",
   "message": "Help needed immediately",
@@ -101,6 +114,7 @@ Triggers SOS alert and sends SMS to emergency contacts
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -132,7 +146,9 @@ Triggers SOS alert and sends SMS to emergency contacts
 ```
 
 ## SMS Message Format
+
 Recipients receive messages like:
+
 ```
 🆘 SAFEHER EMERGENCY ALERT 🆘
 
@@ -146,6 +162,7 @@ Reply STOP to opt out.
 ```
 
 ## Phone Number Validation
+
 - Must start with `+` (country code)
 - Total digits: 10-15
 - Example formats:
@@ -156,12 +173,15 @@ Reply STOP to opt out.
 ## Testing/Development
 
 ### Option 1: Use Twilio Sandbox (Free)
+
 Twilio provides a free sandbox SMS number for testing. Get started without purchasing a number.
 
 ### Option 2: Mock Testing (No Twilio)
+
 If Twilio isn't configured, the system logs warnings but continues functioning. Perfect for local development.
 
 ### Option 3: Verify Phone Numbers
+
 In Twilio free tier, you must verify recipient phone numbers first before sending SMS.
 
 ## Files Modified/Created
@@ -190,21 +210,25 @@ In Twilio free tier, you must verify recipient phone numbers first before sendin
 ## Troubleshooting
 
 ### "SMS service not configured"
+
 - Check `.env` file exists and has valid Twilio credentials
 - Restart Flask server after updating `.env`
 
 ### "Invalid phone number"
+
 - Ensure phone number includes `+` country code
 - Example: `+91` for India, `+1` for US
 - Check total digit count (10-15)
 
 ### SMS Not Received
+
 - Verify recipient phone number is added to Twilio Verified Caller List (if in trial)
 - Check Twilio account has credits/active plan
 - Review Twilio Message Logs in dashboard for delivery status
 - Check for carrier filters blocking short codes
 
 ### Testing Without Real SMS
+
 Set Twilio credentials to dummy values - the system will gracefully fail with clear logging instead of crashing.
 
 ## Security Considerations

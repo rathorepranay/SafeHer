@@ -92,6 +92,7 @@ pnpm test
 ## Building for Android
 
 ### Prerequisites
+
 - EAS Build account (https://expo.dev)
 - Google Play Developer account
 
@@ -131,6 +132,7 @@ python offline_data_bundler.py
 ## API Endpoints
 
 ### Web/Mobile Routing
+
 ```
 GET /crime-map                    → All district risk data
 GET /safest-route?start_lat=...&start_lon=...&end_lat=...&end_lon=...&time_of_day=day|night
@@ -138,6 +140,7 @@ GET /safest-route?start_lat=...&start_lon=...&end_lat=...&end_lon=...&time_of_da
 ```
 
 ### Offline Bundle API
+
 ```
 GET /api/offline-bundle-metadata?version=<version>  → Check for updates
 GET /api/offline-bundles/latest                      → Download bundle
@@ -147,15 +150,15 @@ POST /api/sync-changes                               → Report user changes
 
 ## Key Files to Know
 
-| File | Purpose |
-|------|---------|
-| `packages/shared/src/services/riskEngine.ts` | Core algorithm (both web & mobile use this) |
-| `packages/mobile/src/services/routingEngine.ts` | Offline-first routing logic |
-| `packages/mobile/src/services/sqlite.ts` | SQLite database management |
-| `packages/mobile/src/context/OfflineContext.tsx` | Offline/sync state management |
-| `packages/backend/app_enhanced.py` | Flask server with all endpoints |
-| `packages/web/src/App.jsx` | Web app entry point |
-| `packages/mobile/src/App.tsx` | Mobile app entry point |
+| File                                             | Purpose                                     |
+| ------------------------------------------------ | ------------------------------------------- |
+| `packages/shared/src/services/riskEngine.ts`     | Core algorithm (both web & mobile use this) |
+| `packages/mobile/src/services/routingEngine.ts`  | Offline-first routing logic                 |
+| `packages/mobile/src/services/sqlite.ts`         | SQLite database management                  |
+| `packages/mobile/src/context/OfflineContext.tsx` | Offline/sync state management               |
+| `packages/backend/app_enhanced.py`               | Flask server with all endpoints             |
+| `packages/web/src/App.jsx`                       | Web app entry point                         |
+| `packages/mobile/src/App.tsx`                    | Mobile app entry point                      |
 
 ## Development Workflow
 
@@ -168,11 +171,13 @@ POST /api/sync-changes                               → Report user changes
 ## Environment Variables
 
 ### Web/Mobile
+
 ```
 REACT_APP_BACKEND_URL=http://127.0.0.1:5000
 ```
 
 ### Backend
+
 ```
 # Use defaults or create .env in packages/backend
 FLASK_ENV=development
@@ -193,12 +198,14 @@ pnpm --filter web dev    # Dev in specific package
 ## Troubleshooting
 
 ### "Module not found: @safeher/shared"
+
 ```bash
 # Rebuild shared package
 pnpm build --filter @safeher/shared
 ```
 
 ### "Cannot find crime_risk_map.geojson"
+
 ```bash
 # Run the data generation script first
 cd packages/backend
@@ -206,6 +213,7 @@ python generate_india_data.py
 ```
 
 ### Expo errors
+
 ```bash
 # Clear cache and reinstall
 cd packages/mobile
@@ -214,6 +222,7 @@ pnpm install
 ```
 
 ### Backend connection issues
+
 ```bash
 # Check if backend is running on port 5000
 curl http://localhost:5000/health

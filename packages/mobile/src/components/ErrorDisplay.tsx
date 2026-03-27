@@ -1,10 +1,10 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { colors, spacing, borderRadius } from '@safeher/shared/theme';
+import React from "react";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { colors, spacing, borderRadius } from "@safeher/shared/theme";
 
 interface ErrorDisplayProps {
   error: string | null;
-  severity?: 'info' | 'warning' | 'error' | 'critical';
+  severity?: "info" | "warning" | "error" | "critical";
   onDismiss?: () => void;
   action?: {
     label: string;
@@ -14,7 +14,7 @@ interface ErrorDisplayProps {
 
 export function ErrorDisplay({
   error,
-  severity = 'error',
+  severity = "error",
   onDismiss,
   action,
 }: ErrorDisplayProps) {
@@ -40,10 +40,10 @@ export function ErrorDisplay({
       textColor: colors.errorDark,
     },
     critical: {
-      backgroundColor: '#FECACA',
-      borderColor: '#DC2626',
-      iconColor: '#DC2626',
-      textColor: '#7F1D1D',
+      backgroundColor: "#FECACA",
+      borderColor: "#DC2626",
+      iconColor: "#DC2626",
+      textColor: "#7F1D1D",
     },
   };
 
@@ -92,7 +92,9 @@ export function ErrorDisplay({
             onPress={onDismiss}
             hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
           >
-            <Text style={[styles.dismissText, { color: style.textColor }]}>✕</Text>
+            <Text style={[styles.dismissText, { color: style.textColor }]}>
+              ✕
+            </Text>
           </TouchableOpacity>
         )}
       </View>
@@ -106,9 +108,9 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     borderRadius: borderRadius.md,
     borderLeftWidth: 4,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   content: {
     flex: 1,
@@ -116,12 +118,12 @@ const styles = StyleSheet.create({
   },
   message: {
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: "500",
     lineHeight: 20,
   },
   actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.sm,
   },
   actionButton: {
@@ -130,12 +132,12 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.sm,
   },
   actionText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   dismissText: {
     fontSize: 20,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });

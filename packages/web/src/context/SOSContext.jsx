@@ -1,5 +1,5 @@
-import React, { createContext, useState, useCallback, useEffect } from 'react';
-import SOSService from '../services/sos';
+import React, { createContext, useState, useCallback, useEffect } from "react";
+import SOSService from "../services/sos";
 
 export const SOSContext = createContext();
 
@@ -19,30 +19,27 @@ export function SOSProvider({ children }) {
         const alert = await SOSService.getActiveSOSAlert();
         setActiveSOSAlert(alert);
       } catch (error) {
-        console.error('Error loading SOS data:', error);
+        console.error("Error loading SOS data:", error);
       }
     };
 
     loadData();
   }, []);
 
-  const addEmergencyContact = useCallback(
-    async (contact) => {
-      try {
-        setSosError(null);
-        const saved = await SOSService.saveEmergencyContact(contact);
-        setEmergencyContacts((prev) => [
-          ...prev.filter((c) => c.id !== contact.id),
-          saved,
-        ]);
-        return saved;
-      } catch (error) {
-        setSosError(error.message);
-        throw error;
-      }
-    },
-    []
-  );
+  const addEmergencyContact = useCallback(async (contact) => {
+    try {
+      setSosError(null);
+      const saved = await SOSService.saveEmergencyContact(contact);
+      setEmergencyContacts((prev) => [
+        ...prev.filter((c) => c.id !== contact.id),
+        saved,
+      ]);
+      return saved;
+    } catch (error) {
+      setSosError(error.message);
+      throw error;
+    }
+  }, []);
 
   const removeEmergencyContact = useCallback(async (contactId) => {
     try {
@@ -56,7 +53,7 @@ export function SOSProvider({ children }) {
   }, []);
 
   const triggerSOS = useCallback(
-    async (location, incidentType = 'other', message = '') => {
+    async (location, incidentType = "other", message = "") => {
       try {
         setSosError(null);
         setSosLoading(true);
@@ -65,7 +62,7 @@ export function SOSProvider({ children }) {
           location,
           emergencyContacts,
           incidentType,
-          message
+          message,
         );
 
         setActiveSOSAlert(alert);
@@ -77,7 +74,7 @@ export function SOSProvider({ children }) {
         setSosLoading(false);
       }
     },
-    [emergencyContacts]
+    [emergencyContacts],
   );
 
   const resolveSOS = useCallback(async (alertId) => {

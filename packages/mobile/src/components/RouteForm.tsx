@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   StyleSheet,
@@ -7,17 +7,22 @@ import {
   Text,
   Switch,
   ActivityIndicator,
-} from 'react-native';
-import { GeoPoint } from '@safeher/shared';
-import { colors, spacing, borderRadius, elevation } from '@safeher/shared/theme';
+} from "react-native";
+import { GeoPoint } from "@safeher/shared";
+import {
+  colors,
+  spacing,
+  borderRadius,
+  elevation,
+} from "@safeher/shared/theme";
 
 interface RouteFormProps {
   startPoint: GeoPoint | null;
   endPoint: GeoPoint | null;
-  timeOfDay: 'day' | 'night';
+  timeOfDay: "day" | "night";
   onStartChange: (point: GeoPoint) => void;
   onEndChange: (point: GeoPoint) => void;
-  onTimeOfDayChange: (time: 'day' | 'night') => void;
+  onTimeOfDayChange: (time: "day" | "night") => void;
   onFindRoute: () => Promise<void>;
   isLoading: boolean;
   isOnline: boolean;
@@ -36,8 +41,8 @@ export default function RouteForm({
   isOnline,
   isSyncing,
 }: RouteFormProps) {
-  const [startInput, setStartInput] = useState('');
-  const [endInput, setEndInput] = useState('');
+  const [startInput, setStartInput] = useState("");
+  const [endInput, setEndInput] = useState("");
 
   const handleStartChange = (text: string) => {
     setStartInput(text);
@@ -82,8 +87,8 @@ export default function RouteForm({
       <View style={styles.timeOfDayControl}>
         <Text style={styles.label}>Night Mode</Text>
         <Switch
-          value={timeOfDay === 'night'}
-          onValueChange={(val) => onTimeOfDayChange(val ? 'night' : 'day')}
+          value={timeOfDay === "night"}
+          onValueChange={(val) => onTimeOfDayChange(val ? "night" : "day")}
           disabled={isLoading}
         />
       </View>
@@ -127,7 +132,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.textPrimary,
     marginBottom: spacing.sm,
   },
@@ -145,12 +150,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.textTertiary,
     marginBottom: spacing.md,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   timeOfDayControl: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginVertical: spacing.md,
     paddingVertical: spacing.md,
     borderBottomWidth: 1,
@@ -161,14 +166,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     backgroundColor: colors.primary,
     borderRadius: borderRadius.md,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: spacing.md,
     ...elevation.md,
   },
   findButtonText: {
     color: colors.onPrimary,
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   warningContainer: {
     marginTop: spacing.md,
@@ -181,11 +186,11 @@ const styles = StyleSheet.create({
   warningText: {
     fontSize: 12,
     color: colors.warningDark,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   syncContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginTop: spacing.md,
     padding: spacing.md,
     backgroundColor: colors.infoContainer,
@@ -195,6 +200,6 @@ const styles = StyleSheet.create({
     marginLeft: spacing.md,
     fontSize: 12,
     color: colors.infoDark,
-    fontWeight: '500',
+    fontWeight: "500",
   },
 });

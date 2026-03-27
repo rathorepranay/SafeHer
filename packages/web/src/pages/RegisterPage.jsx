@@ -2,20 +2,20 @@
  * Register page for SafeHer web app
  */
 
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import './AuthPages.css';
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import "./AuthPages.css";
 
 export function RegisterPage() {
   const navigate = useNavigate();
   const { register, isLoading, error: authError, clearError } = useAuth();
 
   const [formData, setFormData] = useState({
-    phone: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
+    phone: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -37,15 +37,15 @@ export function RegisterPage() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
     // Clear error for this field
     if (errors[name]) {
-      setErrors(prev => ({
+      setErrors((prev) => ({
         ...prev,
-        [name]: '',
+        [name]: "",
       }));
     }
   };
@@ -54,27 +54,27 @@ export function RegisterPage() {
     const newErrors = {};
 
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone number is required';
+      newErrors.phone = "Phone number is required";
     } else if (!validatePhone(formData.phone)) {
-      newErrors.phone = 'Invalid phone format (10 digits, starts with 6-9)';
+      newErrors.phone = "Invalid phone format (10 digits, starts with 6-9)";
     }
 
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "Email is required";
     } else if (!validateEmail(formData.email)) {
-      newErrors.email = 'Invalid email format';
+      newErrors.email = "Invalid email format";
     }
 
     if (!formData.password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = "Password is required";
     } else if (!validatePassword(formData.password)) {
-      newErrors.password = 'Password must be at least 6 characters';
+      newErrors.password = "Password must be at least 6 characters";
     }
 
     if (!formData.confirmPassword) {
-      newErrors.confirmPassword = 'Please confirm password';
+      newErrors.confirmPassword = "Please confirm password";
     } else if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match';
+      newErrors.confirmPassword = "Passwords do not match";
     }
 
     setErrors(newErrors);
@@ -92,7 +92,7 @@ export function RegisterPage() {
 
     try {
       await register(formData.phone, formData.email, formData.password);
-      navigate('/map');
+      navigate("/map");
     } catch (error) {
       setServerError(error.message);
     }
@@ -110,9 +110,7 @@ export function RegisterPage() {
           <h2>Register</h2>
 
           {(serverError || authError) && (
-            <div className="error-message">
-              {serverError || authError}
-            </div>
+            <div className="error-message">{serverError || authError}</div>
           )}
 
           <div className="form-group">
@@ -127,7 +125,9 @@ export function RegisterPage() {
               maxLength="10"
               disabled={isLoading}
             />
-            {errors.phone && <span className="field-error">{errors.phone}</span>}
+            {errors.phone && (
+              <span className="field-error">{errors.phone}</span>
+            )}
           </div>
 
           <div className="form-group">
@@ -141,7 +141,9 @@ export function RegisterPage() {
               placeholder="your@email.com"
               disabled={isLoading}
             />
-            {errors.email && <span className="field-error">{errors.email}</span>}
+            {errors.email && (
+              <span className="field-error">{errors.email}</span>
+            )}
           </div>
 
           <div className="form-group">
@@ -155,7 +157,9 @@ export function RegisterPage() {
               placeholder="At least 6 characters"
               disabled={isLoading}
             />
-            {errors.password && <span className="field-error">{errors.password}</span>}
+            {errors.password && (
+              <span className="field-error">{errors.password}</span>
+            )}
           </div>
 
           <div className="form-group">
@@ -175,14 +179,13 @@ export function RegisterPage() {
           </div>
 
           <button type="submit" className="btn-primary" disabled={isLoading}>
-            {isLoading ? 'Creating account...' : 'Register'}
+            {isLoading ? "Creating account..." : "Register"}
           </button>
         </form>
 
         <div className="auth-footer">
           <p>
-            Already have an account?{' '}
-            <Link to="/login">Login here</Link>
+            Already have an account? <Link to="/login">Login here</Link>
           </p>
         </div>
       </div>

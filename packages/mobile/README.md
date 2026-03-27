@@ -59,11 +59,13 @@ src/
 ## Building for Production
 
 ### Android
+
 ```bash
 pnpm build:android
 ```
 
 ### iOS
+
 ```bash
 pnpm build:ios
 ```
@@ -73,6 +75,7 @@ Uses EAS Build for streamlined app building.
 ## Offline Functionality
 
 The app automatically:
+
 - Caches offline data bundles (SQLite + compressed GeoJSON)
 - Detects network status and switches modes
 - Queues changes while offline

@@ -1,12 +1,12 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import MapContainer from './components/MapContainer';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { AuthProvider } from './context/AuthContext';
-import { SOSProvider } from './context/SOSContext';
-import { ProtectedRoute } from './components/ProtectedRoute';
-import { ErrorBoundary } from './components/ErrorBoundary';
-import './theme.css';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import MapContainer from "./components/MapContainer";
+import { LoginPage } from "./pages/LoginPage";
+import { RegisterPage } from "./pages/RegisterPage";
+import { AuthProvider } from "./context/AuthContext";
+import { SOSProvider } from "./context/SOSContext";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import { ErrorBoundary } from "./components/ErrorBoundary";
+import "./theme.css";
 
 function App() {
   return (

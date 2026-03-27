@@ -1,7 +1,18 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { SOSAlert, SOSState, EmergencyContact, GeoPoint } from '@safeher/shared';
-import { useLocation } from './LocationContext';
-import SOSService from '@services/sos';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useEffect,
+} from "react";
+import {
+  SOSAlert,
+  SOSState,
+  EmergencyContact,
+  GeoPoint,
+} from "@safeher/shared";
+import { useLocation } from "./LocationContext";
+import SOSService from "@services/sos";
 
 interface SOSContextType extends SOSState {
   addEmergencyContact: (contact: EmergencyContact) => void;
@@ -33,40 +44,42 @@ export function SOSProvider({ children }: { children: React.ReactNode }) {
   const loadEmergencyContacts = useCallback(async () => {
     try {
       const contacts = await SOSService.getEmergencyContacts();
-      setState(prev => ({
+      setState((prev) => ({
         ...prev,
         emergencyContacts: contacts,
       }));
     } catch (error) {
-      setState(prev => ({
+      setState((prev) => ({
         ...prev,
-        error: 'Failed to load emergency contacts',
+        error: "Failed to load emergency contacts",
       }));
     }
   }, []);
 
   const addEmergencyContact = useCallback((contact: EmergencyContact) => {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
       emergencyContacts: [...prev.emergencyContacts, contact],
     }));
-    SOSService.saveEmergencyContact(contact).catch(error => {
-      setState(prev => ({
+    SOSService.saveEmergencyContact(contact).catch((error) => {
+      setState((prev) => ({
         ...prev,
-        error: 'Failed to save emergency contact',
+        error: "Failed to save emergency contact",
       }));
     });
   }, []);
 
   const removeEmergencyContact = useCallback((contactId: string) => {
-    setState(prev => ({
+    setState((prev) => ({
       ...prev,
-      emergencyContacts: prev.emergencyContacts.filter(c => c.id !== contactId),
+      emergencyContacts: prev.emergencyContacts.filter(
+        (c) => c.id !== contactId,
+      ),
     }));
-    SOSService.deleteEmergencyContact(contactId).catch(error => {
-      setState(prev => ({
+    SOSService.deleteEmergencyContact(contactId).catch((error) => {
+      setState((prev) => ({
         ...prev,
-        error: 'Failed to delete emergency contact',
+        error: "Failed to delete emergency contact",
       }));
     });
   }, []);
@@ -74,24 +87,24 @@ export function SOSProvider({ children }: { children: React.ReactNode }) {
   const triggerSOS = useCallback(
     async (incidentType?: string, message?: string) => {
       if (!currentLocation) {
-        setState(prev => ({
+        setState((prev) => ({
           ...prev,
-          error: 'Current location not available',
+          error: "Current location not available",
         }));
         return;
       }
 
-      setState(prev => ({ ...prev, isLoading: true, error: null }));
+      setState((prev) => ({ ...prev, isLoading: true, error: null }));
 
       try {
         const alert = await SOSService.triggerSOS(
           currentLocation,
           state.emergencyContacts,
           incidentType as any,
-          message
+          message,
         );
 
-        setState(prev => ({
+        setState((prev) => ({
           ...prev,
           isSOSActive: true,
           currentAlert: alert,
@@ -99,33 +112,34 @@ export function SOSProvider({ children }: { children: React.ReactNode }) {
           isLoading: false,
         }));
       } catch (error) {
-        setState(prev => ({
+        setState((prev) => ({
           ...prev,
           isLoading: false,
-          error: error instanceof Error ? error.message : 'Failed to trigger SOS',
+          error:
+            error instanceof Error ? error.message : "Failed to trigger SOS",
         }));
       }
     },
-    [currentLocation, state.emergencyContacts]
+    [currentLocation, state.emergencyContacts],
   );
 
   const resolveSOS = useCallback(async (alertId: string) => {
-    setState(prev => ({ ...prev, isLoading: true, error: null }));
+    setState((prev) => ({ ...prev, isLoading: true, error: null }));
 
     try {
       await SOSService.resolveSOS(alertId);
 
-      setState(prev => ({
+      setState((prev) => ({
         ...prev,
         isSOSActive: false,
         currentAlert: null,
         isLoading: false,
       }));
     } catch (error) {
-      setState(prev => ({
+      setState((prev) => ({
         ...prev,
         isLoading: false,
-        error: error instanceof Error ? error.message : 'Failed to resolve SOS',
+        error: error instanceof Error ? error.message : "Failed to resolve SOS",
       }));
     }
   }, []);
@@ -149,7 +163,7 @@ export function SOSProvider({ children }: { children: React.ReactNode }) {
 export function useSOS(): SOSContextType {
   const context = useContext(SOSContext);
   if (context === undefined) {
-    throw new Error('useSOS must be used within SOSProvider');
+    throw new Error("useSOS must be used within SOSProvider");
   }
   return context;
 }

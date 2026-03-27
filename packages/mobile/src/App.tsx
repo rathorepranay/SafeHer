@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { SafeAreaView, StyleSheet, View, Text, ActivityIndicator, TouchableOpacity } from "react-native";
+import {
+  SafeAreaView,
+  StyleSheet,
+  View,
+  Text,
+  ActivityIndicator,
+  TouchableOpacity,
+} from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import MapScreen from "@screens/MapScreen";
@@ -18,52 +25,58 @@ function SafeHerApp() {
 
   return (
     <Stack.Navigator
-              screenOptions={({ navigation }) => ({
-                headerShown: true,
-                headerStyle: {
-                  backgroundColor: colors.primary,
-                },
-                headerTintColor: colors.onPrimary,
-                headerTitleStyle: {
-                  fontWeight: "700",
-                  fontSize: 18,
-                },
-                headerBackTitleVisible: false,
-              })}
+      screenOptions={({ navigation }) => ({
+        headerShown: true,
+        headerStyle: {
+          backgroundColor: colors.primary,
+        },
+        headerTintColor: colors.onPrimary,
+        headerTitleStyle: {
+          fontWeight: "700",
+          fontSize: 18,
+        },
+        headerBackTitleVisible: false,
+      })}
+    >
+      <Stack.Screen
+        name="MapScreen"
+        component={MapScreen}
+        options={({ navigation }) => ({
+          title: "SafeHer",
+          headerTitleAlign: "center",
+          headerRight: () => (
+            <TouchableOpacity
+              style={{ paddingRight: 16 }}
+              onPress={() => navigation.navigate("SOSScreen")}
             >
-              <Stack.Screen
-                name="MapScreen"
-                component={MapScreen}
-                options={({ navigation }) => ({
-                  title: "SafeHer",
-                  headerTitleAlign: "center",
-                  headerRight: () => (
-                    <TouchableOpacity
-                      style={{ paddingRight: 16 }}
-                      onPress={() => navigation.navigate('SOSScreen')}
-                    >
-                      <Text style={{ color: colors.onPrimary, fontSize: 18, fontWeight: '600' }}>
-                        🚨 SOS
-                      </Text>
-                    </TouchableOpacity>
-                  ),
-                })}
-              />
-              <Stack.Screen
-                name="RouteDetailsScreen"
-                component={RouteDetailsScreen}
-                options={{
-                  title: "Route Details",
+              <Text
+                style={{
+                  color: colors.onPrimary,
+                  fontSize: 18,
+                  fontWeight: "600",
                 }}
-              />
-              <Stack.Screen
-                name="SOSScreen"
-                component={SOSScreen}
-                options={{
-                  title: "Emergency Contacts",
-                }}
-              />
-            </Stack.Navigator>
+              >
+                🚨 SOS
+              </Text>
+            </TouchableOpacity>
+          ),
+        })}
+      />
+      <Stack.Screen
+        name="RouteDetailsScreen"
+        component={RouteDetailsScreen}
+        options={{
+          title: "Route Details",
+        }}
+      />
+      <Stack.Screen
+        name="SOSScreen"
+        component={SOSScreen}
+        options={{
+          title: "Emergency Contacts",
+        }}
+      />
+    </Stack.Navigator>
   );
 }
 
@@ -72,7 +85,7 @@ export default function App() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.warn('[App] Providers taking >10s to initialize');
+      console.warn("[App] Providers taking >10s to initialize");
     }, 10000);
     return () => clearTimeout(timer);
   }, []);
@@ -81,7 +94,11 @@ export default function App() {
     <ErrorBoundary>
       <View style={styles.appContainer}>
         <Text style={styles.debugText}>Initializing SafeHer...</Text>
-        <ActivityIndicator size="large" color={colors.primary} style={styles.loader} />
+        <ActivityIndicator
+          size="large"
+          color={colors.primary}
+          style={styles.loader}
+        />
         <NavigationContainer>
           <OfflineProvider>
             <LocationProvider>
@@ -106,7 +123,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   debugText: {
-    position: 'absolute',
+    position: "absolute",
     top: spacing.lg,
     left: spacing.lg,
     fontSize: 14,
@@ -114,9 +131,9 @@ const styles = StyleSheet.create({
     zIndex: 1000,
   },
   loader: {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
+    position: "absolute",
+    top: "50%",
+    left: "50%",
     marginLeft: -25,
     marginTop: -25,
     zIndex: 999,

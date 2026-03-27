@@ -1,7 +1,13 @@
-import React, { createContext, useState, useCallback, useContext, useEffect } from 'react';
-import { Platform } from 'react-native';
-import { BackgroundSyncManager } from '@services/backgroundSync';
-import { NetworkService } from '@services/network';
+import React, {
+  createContext,
+  useState,
+  useCallback,
+  useContext,
+  useEffect,
+} from "react";
+import { Platform } from "react-native";
+import { BackgroundSyncManager } from "@services/backgroundSync";
+import { NetworkService } from "@services/network";
 
 export interface OfflineContextType {
   isOnline: boolean;
@@ -34,8 +40,10 @@ export const OfflineProvider: React.FC<{ children: React.ReactNode }> = ({
     const initializeServices = async () => {
       try {
         // Skip heavy initialization on web
-        if (Platform.OS === 'web') {
-          console.log('[OfflineContext] Skipping service init on web, using stub');
+        if (Platform.OS === "web") {
+          console.log(
+            "[OfflineContext] Skipping service init on web, using stub",
+          );
           setIsOnline(true);
           return;
         }
@@ -48,11 +56,14 @@ export const OfflineProvider: React.FC<{ children: React.ReactNode }> = ({
         // Subscribe to network changes
         const unsubscribe = networkService.subscribe((isOnlineStatus) => {
           setIsOnline(isOnlineStatus);
-          console.log('[OfflineContext] Network status changed:', isOnlineStatus);
+          console.log(
+            "[OfflineContext] Network status changed:",
+            isOnlineStatus,
+          );
 
           // Auto-sync when coming online if due
           if (isOnlineStatus && isSyncDue()) {
-            console.log('[OfflineContext] Auto-syncing after coming online');
+            console.log("[OfflineContext] Auto-syncing after coming online");
             startSync();
           }
         });
@@ -66,11 +77,11 @@ export const OfflineProvider: React.FC<{ children: React.ReactNode }> = ({
         setLastSyncTime(status.lastSyncTime);
         setBundleVersion(status.bundleVersion);
 
-        console.log('[OfflineContext] Services initialized');
+        console.log("[OfflineContext] Services initialized");
 
         return unsubscribe;
       } catch (error) {
-        console.error('[OfflineContext] Failed to initialize services:', error);
+        console.error("[OfflineContext] Failed to initialize services:", error);
       }
     };
 
@@ -83,12 +94,12 @@ export const OfflineProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const startSync = useCallback(async () => {
     if (isSyncing) {
-      console.log('[OfflineContext] Sync already in progress');
+      console.log("[OfflineContext] Sync already in progress");
       return;
     }
 
     if (!isOnline) {
-      setSyncError('Cannot sync while offline');
+      setSyncError("Cannot sync while offline");
       return;
     }
 
@@ -97,10 +108,10 @@ export const OfflineProvider: React.FC<{ children: React.ReactNode }> = ({
 
     try {
       if (!syncManagerRef.current) {
-        throw new Error('Sync manager not initialized');
+        throw new Error("Sync manager not initialized");
       }
 
-      console.log('[OfflineContext] Starting sync...');
+      console.log("[OfflineContext] Starting sync...");
       const result = await syncManagerRef.current.performSync();
 
       if (result.success) {
@@ -108,16 +119,16 @@ export const OfflineProvider: React.FC<{ children: React.ReactNode }> = ({
         if (result.bundleVersion) {
           setBundleVersion(result.bundleVersion);
         }
-        console.log('[OfflineContext] Sync successful:', result.message);
+        console.log("[OfflineContext] Sync successful:", result.message);
       } else {
         setSyncError(result.message);
-        console.error('[OfflineContext] Sync failed:', result.message);
+        console.error("[OfflineContext] Sync failed:", result.message);
       }
     } catch (error) {
       const errorMsg =
-        error instanceof Error ? error.message : 'Unknown sync error';
+        error instanceof Error ? error.message : "Unknown sync error";
       setSyncError(errorMsg);
-      console.error('[OfflineContext] Sync error:', error);
+      console.error("[OfflineContext] Sync error:", error);
     } finally {
       setIsSyncing(false);
     }
@@ -158,7 +169,7 @@ export const OfflineProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useOffline = (): OfflineContextType => {
   const context = useContext(OfflineContext);
   if (!context) {
-    throw new Error('useOffline must be used within OfflineProvider');
+    throw new Error("useOffline must be used within OfflineProvider");
   }
   return context;
 };

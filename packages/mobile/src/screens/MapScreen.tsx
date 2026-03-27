@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from "react";
 import {
   View,
   StyleSheet,
@@ -6,25 +6,32 @@ import {
   Alert,
   Text,
   ScrollView,
-} from 'react-native';
-import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
-import { GeoPoint } from '@safeher/shared';
-import { colors, spacing, borderRadius, elevation, safetyTheme, typography } from '@safeher/shared/theme';
-import { parseError } from '@safeher/shared/utils/errors';
-import { useLocation } from '@context/LocationContext';
-import { useOffline } from '@context/OfflineContext';
-import { useSOS } from '@context/SOSContext';
-import { useOfflineRoute } from '@hooks/useOfflineRoute';
-import RouteForm from '@components/RouteForm';
-import SafetyPOIMarkers from '@components/SafetyPOIMarkers';
-import { ErrorDisplay } from '@components/ErrorDisplay';
-import { SOSButton, SOSActiveModal } from '@components/SOSButton';
-import { Card, Button, RiskIndicator, StatusChip } from '@components';
+} from "react-native";
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from "react-native-maps";
+import { GeoPoint } from "@safeher/shared";
+import {
+  colors,
+  spacing,
+  borderRadius,
+  elevation,
+  safetyTheme,
+  typography,
+} from "@safeher/shared/theme";
+import { parseError } from "@safeher/shared/utils/errors";
+import { useLocation } from "@context/LocationContext";
+import { useOffline } from "@context/OfflineContext";
+import { useSOS } from "@context/SOSContext";
+import { useOfflineRoute } from "@hooks/useOfflineRoute";
+import RouteForm from "@components/RouteForm";
+import SafetyPOIMarkers from "@components/SafetyPOIMarkers";
+import { ErrorDisplay } from "@components/ErrorDisplay";
+import { SOSButton, SOSActiveModal } from "@components/SOSButton";
+import { Card, Button, RiskIndicator, StatusChip } from "@components";
 
 export default function MapScreen() {
   const [startPoint, setStartPoint] = useState<GeoPoint | null>(null);
   const [endPoint, setEndPoint] = useState<GeoPoint | null>(null);
-  const [timeOfDay, setTimeOfDay] = useState<'day' | 'night'>('day');
+  const [timeOfDay, setTimeOfDay] = useState<"day" | "night">("day");
   const [mapReady, setMapReady] = useState(false);
   const [displayedError, setDisplayedError] = useState<string | null>(null);
   const [sosModalVisible, setSOSModalVisible] = useState(false);
@@ -34,7 +41,14 @@ export default function MapScreen() {
   const { isOnline, isSyncing, startSync, timeSinceSync } = useOffline();
   const { route, safePoints, isLoading, error, findRoute, clearRoute } =
     useOfflineRoute();
-  const { isSOSActive, currentAlert, emergencyContacts, triggerSOS, resolveSOS, isLoading: sosLoading } = useSOS();
+  const {
+    isSOSActive,
+    currentAlert,
+    emergencyContacts,
+    triggerSOS,
+    resolveSOS,
+    isLoading: sosLoading,
+  } = useSOS();
 
   useEffect(() => {
     startTracking();
@@ -53,7 +67,7 @@ export default function MapScreen() {
           { latitude: startPoint.lat, longitude: startPoint.lng },
           { latitude: endPoint.lat, longitude: endPoint.lng },
         ],
-        { edgePadding: { top: 150, right: 50, bottom: 150, left: 50 } }
+        { edgePadding: { top: 150, right: 50, bottom: 150, left: 50 } },
       );
     }
   }, [startPoint, endPoint, mapReady]);
@@ -67,14 +81,14 @@ export default function MapScreen() {
 
   const handleFindRoute = async () => {
     if (!startPoint || !endPoint) {
-      Alert.alert('Error', 'Please set both start and end points');
+      Alert.alert("Error", "Please set both start and end points");
       return;
     }
 
     try {
       await findRoute(startPoint, endPoint, timeOfDay);
     } catch (error) {
-      Alert.alert('Error', 'Failed to find route');
+      Alert.alert("Error", "Failed to find route");
       console.error(error);
     }
   };
@@ -103,32 +117,38 @@ export default function MapScreen() {
 
     if (emergencyContacts.length === 0) {
       Alert.alert(
-        'No Emergency Contacts',
-        'Please add at least one emergency contact before triggering SOS.\n\nGo to Settings → SOS to add contacts.',
-        [{ text: 'OK' }]
+        "No Emergency Contacts",
+        "Please add at least one emergency contact before triggering SOS.\n\nGo to Settings → SOS to add contacts.",
+        [{ text: "OK" }],
       );
       return;
     }
 
     // Confirm SOS trigger
     Alert.alert(
-      'Trigger Emergency SOS?',
-      'This will immediately notify all your emergency contacts with your current location.',
+      "Trigger Emergency SOS?",
+      "This will immediately notify all your emergency contacts with your current location.",
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: "Cancel", style: "cancel" },
         {
-          text: 'Trigger SOS',
-          style: 'destructive',
+          text: "Trigger SOS",
+          style: "destructive",
           onPress: async () => {
             try {
-              await triggerSOS('suspicious_activity', 'Emergency SOS activated');
+              await triggerSOS(
+                "suspicious_activity",
+                "Emergency SOS activated",
+              );
               setSOSModalVisible(true);
             } catch (err) {
-              Alert.alert('Error', err instanceof Error ? err.message : 'Failed to trigger SOS');
+              Alert.alert(
+                "Error",
+                err instanceof Error ? err.message : "Failed to trigger SOS",
+              );
             }
           },
         },
-      ]
+      ],
     );
   };
 
@@ -136,31 +156,36 @@ export default function MapScreen() {
     if (!currentAlert) return;
 
     Alert.alert(
-      'Cancel Emergency SOS?',
-      'Are you sure you want to cancel the emergency alert?',
+      "Cancel Emergency SOS?",
+      "Are you sure you want to cancel the emergency alert?",
       [
-        { text: 'Keep Active', style: 'cancel' },
+        { text: "Keep Active", style: "cancel" },
         {
-          text: 'Cancel SOS',
-          style: 'default',
+          text: "Cancel SOS",
+          style: "default",
           onPress: async () => {
             try {
               await resolveSOS(currentAlert.id);
               setSOSModalVisible(false);
-              Alert.alert('Success', 'Emergency SOS has been cancelled');
+              Alert.alert("Success", "Emergency SOS has been cancelled");
             } catch (err) {
-              Alert.alert('Error', err instanceof Error ? err.message : 'Failed to cancel SOS');
+              Alert.alert(
+                "Error",
+                err instanceof Error ? err.message : "Failed to cancel SOS",
+              );
             }
           },
         },
-      ]
+      ],
     );
   };
 
   const formatTimeSinceSync = (): string => {
-    if (!timeSinceSync) return 'Never';
+    if (!timeSinceSync) return "Never";
     const hours = Math.floor(timeSinceSync / (1000 * 60 * 60));
-    const minutes = Math.floor((timeSinceSync % (1000 * 60 * 60)) / (1000 * 60));
+    const minutes = Math.floor(
+      (timeSinceSync % (1000 * 60 * 60)) / (1000 * 60),
+    );
 
     if (hours > 0) {
       return `${hours}h ${minutes}m ago`;
@@ -168,14 +193,19 @@ export default function MapScreen() {
     return `${minutes}m ago`;
   };
 
-  const getRiskLevel = (): 'critical' | 'high' | 'moderate' | 'low' | 'minimal' => {
-    if (!route) return 'low';
+  const getRiskLevel = ():
+    | "critical"
+    | "high"
+    | "moderate"
+    | "low"
+    | "minimal" => {
+    if (!route) return "low";
     const score = route.adjusted_risk;
-    if (score >= 8) return 'critical';
-    if (score >= 6) return 'high';
-    if (score >= 4) return 'moderate';
-    if (score >= 2) return 'low';
-    return 'minimal';
+    if (score >= 8) return "critical";
+    if (score >= 6) return "high";
+    if (score >= 4) return "moderate";
+    if (score >= 2) return "low";
+    return "minimal";
   };
 
   return (
@@ -192,7 +222,7 @@ export default function MapScreen() {
         }}
         onPress={handleMapPress}
         onMapReady={() => setMapReady(true)}
-        mapType={timeOfDay === 'night' ? 'standard' : 'standard'}
+        mapType={timeOfDay === "night" ? "standard" : "standard"}
       >
         {startPoint && (
           <Marker
@@ -220,29 +250,39 @@ export default function MapScreen() {
 
         {route && (
           <Polyline
-            coordinates={route.route.geometry.coordinates.map(
-              ([lng, lat]) => ({
-                latitude: lat,
-                longitude: lng,
-              })
-            )}
-            strokeColor={timeOfDay === 'night' ? '#3b82f6' : '#007bff'}
+            coordinates={route.route.geometry.coordinates.map(([lng, lat]) => ({
+              latitude: lat,
+              longitude: lng,
+            }))}
+            strokeColor={timeOfDay === "night" ? "#3b82f6" : "#007bff"}
             strokeWidth={4}
           />
         )}
 
-        {route && <SafetyPOIMarkers safetyPOIs={{ police: safePoints.filter(p => p.type === 'police'), cctv: safePoints.filter(p => p.type === 'cctv'), lights: safePoints.filter(p => p.type === 'light') }} timeOfDay={timeOfDay} />}
+        {route && (
+          <SafetyPOIMarkers
+            safetyPOIs={{
+              police: safePoints.filter((p) => p.type === "police"),
+              cctv: safePoints.filter((p) => p.type === "cctv"),
+              lights: safePoints.filter((p) => p.type === "light"),
+            }}
+            timeOfDay={timeOfDay}
+          />
+        )}
       </MapView>
 
       {/* Bottom sheet with controls */}
       <View style={styles.bottomSheet}>
-        <ScrollView style={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
           {/* Status bar - Top */}
           <View style={styles.statusRow}>
             <StatusChip
-              status={isOnline ? 'online' : 'offline'}
-              label={isOnline ? 'Online' : 'Offline Mode'}
-              icon={isOnline ? '📡' : '🚫'}
+              status={isOnline ? "online" : "offline"}
+              label={isOnline ? "Online" : "Offline Mode"}
+              icon={isOnline ? "📡" : "🚫"}
               size="md"
             />
             {isSyncing && (
@@ -285,22 +325,30 @@ export default function MapScreen() {
               <View style={styles.routeStats}>
                 <View style={styles.statItem}>
                   <Text style={styles.statLabel}>Distance</Text>
-                  <Text style={styles.statValue}>{(route.route.distance / 1000).toFixed(1)} km</Text>
+                  <Text style={styles.statValue}>
+                    {(route.route.distance / 1000).toFixed(1)} km
+                  </Text>
                 </View>
                 <View style={[styles.statItem, styles.statDivider]}>
                   <Text style={styles.statLabel}>Est. Time</Text>
-                  <Text style={styles.statValue}>{(route.route.duration / 60).toFixed(0)} min</Text>
+                  <Text style={styles.statValue}>
+                    {(route.route.duration / 60).toFixed(0)} min
+                  </Text>
                 </View>
                 <View style={styles.statItem}>
                   <Text style={styles.statLabel}>Safety</Text>
-                  <Text style={[styles.statValue, { color: colors.success }]}>High</Text>
+                  <Text style={[styles.statValue, { color: colors.success }]}>
+                    High
+                  </Text>
                 </View>
               </View>
 
               {route.districts_crossed.length > 0 && (
                 <View style={styles.districtsSection}>
                   <Text style={styles.districtsLabel}>Districts Crossed</Text>
-                  <Text style={styles.districtsList}>{route.districts_crossed.join(' • ')}</Text>
+                  <Text style={styles.districtsList}>
+                    {route.districts_crossed.join(" • ")}
+                  </Text>
                 </View>
               )}
 
@@ -319,7 +367,7 @@ export default function MapScreen() {
           {displayedError && (
             <ErrorDisplay
               error={displayedError}
-              severity={error?.includes('offline') ? 'warning' : 'error'}
+              severity={error?.includes("offline") ? "warning" : "error"}
               onDismiss={() => setDisplayedError(null)}
             />
           )}
@@ -346,25 +394,42 @@ export default function MapScreen() {
           <Card variant="default" padding="md" style={styles.tipsCard}>
             <Text style={styles.tipsTitle}>💡 Safety Tips</Text>
             <Text style={styles.tipsText}>
-              • Tap on the map to set your destination
-              • The safest routes consider security infrastructure like CCTV and street lights
-              • Enable location services for real-time positioning
-              • Keep offline data updated for better suggestions
+              • Tap on the map to set your destination • The safest routes
+              consider security infrastructure like CCTV and street lights •
+              Enable location services for real-time positioning • Keep offline
+              data updated for better suggestions
             </Text>
           </Card>
 
           {/* POIs Summary */}
           {route && safePoints.length > 0 && (
             <Card variant="outlined" padding="md" style={styles.poisCard}>
-              <Text style={styles.poisTitle}>Safety Infrastructure on Route</Text>
+              <Text style={styles.poisTitle}>
+                Safety Infrastructure on Route
+              </Text>
               <View style={styles.poisGrid}>
                 {[
-                  { type: 'police', count: safePoints.filter(p => p.type === 'police').length },
-                  { type: 'cctv', count: safePoints.filter(p => p.type === 'cctv').length },
-                  { type: 'light', count: safePoints.filter(p => p.type === 'light').length },
-                ].map(poi => (
+                  {
+                    type: "police",
+                    count: safePoints.filter((p) => p.type === "police").length,
+                  },
+                  {
+                    type: "cctv",
+                    count: safePoints.filter((p) => p.type === "cctv").length,
+                  },
+                  {
+                    type: "light",
+                    count: safePoints.filter((p) => p.type === "light").length,
+                  },
+                ].map((poi) => (
                   <View key={poi.type} style={styles.poiItem}>
-                    <Text style={styles.poiIcon}>{safetyTheme.poiTypes[poi.type as keyof typeof safetyTheme.poiTypes].icon}</Text>
+                    <Text style={styles.poiIcon}>
+                      {
+                        safetyTheme.poiTypes[
+                          poi.type as keyof typeof safetyTheme.poiTypes
+                        ].icon
+                      }
+                    </Text>
                     <Text style={styles.poiLabel}>{poi.count}</Text>
                   </View>
                 ))}
@@ -415,11 +480,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   bottomSheet: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 0,
     left: 0,
     right: 0,
-    maxHeight: '55%',
+    maxHeight: "55%",
     backgroundColor: colors.surface,
     borderTopLeftRadius: borderRadius.xl,
     borderTopRightRadius: borderRadius.xl,
@@ -429,18 +494,18 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   statusRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: spacing.md,
     marginBottom: spacing.lg,
-    flexWrap: 'wrap',
+    flexWrap: "wrap",
   },
   routeCard: {
     marginBottom: spacing.lg,
   },
   routeHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: spacing.lg,
   },
   routeTitle: {
@@ -449,15 +514,15 @@ const styles = StyleSheet.create({
     color: colors.successDark,
   },
   routeStats: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    justifyContent: "space-around",
     paddingVertical: spacing.md,
     marginBottom: spacing.lg,
     backgroundColor: colors.surfaceLight,
     borderRadius: borderRadius.md,
   },
   statItem: {
-    alignItems: 'center',
+    alignItems: "center",
     flex: 1,
   },
   statDivider: {
@@ -470,7 +535,7 @@ const styles = StyleSheet.create({
     fontSize: typography.bodySmall.fontSize,
     color: colors.textSecondary,
     marginBottom: spacing.xs,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   statValue: {
     fontSize: typography.labelLarge.fontSize,
@@ -484,32 +549,32 @@ const styles = StyleSheet.create({
   districtsLabel: {
     fontSize: 12,
     color: colors.textSecondary,
-    fontWeight: '600',
+    fontWeight: "600",
     marginBottom: spacing.xs,
   },
   districtsList: {
     fontSize: 13,
     color: colors.successDark,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   syncCard: {
     marginBottom: spacing.lg,
   },
   syncContent: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   syncLabel: {
     fontSize: typography.bodySmall.fontSize,
     color: colors.infoDark,
-    fontWeight: '600',
+    fontWeight: "600",
     marginBottom: spacing.xs,
   },
   syncTime: {
     fontSize: 14,
     color: colors.infoDark,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   tipsCard: {
     marginBottom: spacing.lg,
@@ -517,7 +582,7 @@ const styles = StyleSheet.create({
   },
   tipsTitle: {
     fontSize: typography.labelLarge.fontSize,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.primary,
     marginBottom: spacing.md,
   },
@@ -532,16 +597,16 @@ const styles = StyleSheet.create({
   },
   poisTitle: {
     fontSize: typography.labelLarge.fontSize,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.textPrimary,
     marginBottom: spacing.md,
   },
   poisGrid: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+    flexDirection: "row",
+    justifyContent: "space-around",
   },
   poiItem: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   poiIcon: {
     fontSize: 28,
@@ -549,34 +614,34 @@ const styles = StyleSheet.create({
   },
   poiLabel: {
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: colors.textPrimary,
   },
   loadingOverlay: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     left: 0,
     right: 0,
     bottom: 0,
     backgroundColor: colors.scrim,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     ...elevation.xl,
   },
   loadingCard: {
     padding: spacing.xl,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     minWidth: 200,
   },
   loadingText: {
     marginTop: spacing.lg,
     fontSize: 14,
     color: colors.textPrimary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   sosButton: {
-    position: 'absolute',
+    position: "absolute",
     bottom: spacing.xxl + 60, // Above the bottom sheet
     right: spacing.lg,
     zIndex: 100,

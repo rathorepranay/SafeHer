@@ -5,36 +5,36 @@
 
 :root {
   /* Primary Brand Color - Purple (Trust & Safety) */
-  --color-primary: #6B46C1;
-  --color-primary-light: #9F7AEA;
+  --color-primary: #6b46c1;
+  --color-primary-light: #9f7aea;
   --color-primary-dark: #553399;
-  --color-primary-container: #EDE9FE;
+  --color-primary-container: #ede9fe;
 
   /* Secondary Color - Cyan (Action & Clarity) */
-  --color-secondary: #0891B2;
-  --color-secondary-light: #22D3EE;
-  --color-secondary-dark: #0E7490;
+  --color-secondary: #0891b2;
+  --color-secondary-light: #22d3ee;
+  --color-secondary-dark: #0e7490;
 
   /* Semantic Colors */
-  --color-success: #10B981;
-  --color-success-light: #D1FAE5;
-  --color-warning: #F59E0B;
-  --color-warning-light: #FEF3C7;
-  --color-error: #EF4444;
-  --color-error-light: #FEE2E2;
-  --color-info: #3B82F6;
-  --color-info-light: #EFF6FF;
+  --color-success: #10b981;
+  --color-success-light: #d1fae5;
+  --color-warning: #f59e0b;
+  --color-warning-light: #fef3c7;
+  --color-error: #ef4444;
+  --color-error-light: #fee2e2;
+  --color-info: #3b82f6;
+  --color-info-light: #eff6ff;
 
   /* Grayscale */
-  --color-surface: #FFFFFF;
-  --color-surface-dim: #F9FAFB;
-  --color-surface-light: #F3F4F6;
-  --color-surface-medium: #E5E7EB;
-  --color-outline: #D1D5DB;
+  --color-surface: #ffffff;
+  --color-surface-dim: #f9fafb;
+  --color-surface-light: #f3f4f6;
+  --color-surface-medium: #e5e7eb;
+  --color-outline: #d1d5db;
 
   --color-text-primary: #111827;
-  --color-text-secondary: #4B5563;
-  --color-text-tertiary: #9CA3AF;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #9ca3af;
 
   /* Spacing */
   --spacing-xs: 4px;
@@ -58,8 +58,9 @@
   --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
 
   /* Typography */
-  --font-primary: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Roboto Mono', monospace;
+  --font-primary:
+    "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
 
   /* Transitions */
   --transition-fast: all 0.15s ease-out;
@@ -120,7 +121,11 @@ select {
 
 /* Header */
 .header {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-light)
+  );
   color: white;
   padding: var(--spacing-lg) var(--spacing-xl);
   box-shadow: var(--shadow-md);
@@ -252,7 +257,7 @@ select {
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #DC2626;
+  background: #dc2626;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -280,10 +285,10 @@ label {
   color: var(--color-text-primary);
 }
 
-input[type='text'],
-input[type='email'],
-input[type='password'],
-input[type='number'],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
 textarea,
 select {
   width: 100%;
@@ -329,25 +334,25 @@ textarea {
 .alert-error {
   background: var(--color-error-light);
   border-color: var(--color-error);
-  color: #7F1D1D;
+  color: #7f1d1d;
 }
 
 .alert-warning {
   background: var(--color-warning-light);
   border-color: var(--color-warning);
-  color: #92400E;
+  color: #92400e;
 }
 
 .alert-info {
   background: var(--color-info-light);
   border-color: var(--color-info);
-  color: #1E3A8A;
+  color: #1e3a8a;
 }
 
 .alert-success {
   background: var(--color-success-light);
   border-color: var(--color-success);
-  color: #065F46;
+  color: #065f46;
 }
 
 .alert-icon {
@@ -506,7 +511,11 @@ textarea {
 }
 
 .route-form-header {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-light)
+  );
   color: white;
   padding: var(--spacing-lg);
 }

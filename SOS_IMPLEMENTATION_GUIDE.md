@@ -7,23 +7,27 @@ A complete Emergency SOS system that allows users to quickly notify pre-configur
 ## Features Implemented
 
 ### 1. **Emergency Contact Management**
+
 - Add, edit, and remove trusted emergency contacts
 - Store contacts locally on device (AsyncStorage)
 - Mark primary contacts for priority notifications
 
 ### 2. **SOS Activation**
+
 - Large, prominent SOS button on the main Map Screen
 - One-tap emergency activation
 - Confirmation dialog to prevent accidental triggers
 - Real-time location sharing with contacts
 
 ### 3. **SOS Status Tracking**
+
 - Active SOS modal showing real-time status
 - Location coordinates display
 - Contact notification count
 - Clear visual indication of emergency state
 
 ### 4. **Backend SOS Management**
+
 - RESTful API endpoints for SOS triggering and resolution
 - In-memory alert storage (can be replaced with database)
 - Admin endpoint to view all active alerts
@@ -87,11 +91,13 @@ packages/shared/src/types/index.ts (Updated - Added SOS types)
 ## User Journey
 
 ### Setup Phase
+
 1. User opens app → Navigate to "Emergency Contacts" (link in settings/menu)
 2. Add at least one emergency contact (name + phone)
 3. Confirm contacts are saved
 
 ### Emergency Phase
+
 1. User taps SOS button on map
 2. Confirmation dialog appears
 3. System captures current location
@@ -101,6 +107,7 @@ packages/shared/src/types/index.ts (Updated - Added SOS types)
 7. User can cancel when emergency resolves
 
 ### Resolution Phase
+
 1. User taps "Cancel SOS" in modal
 2. Confirmation dialog
 3. Alert marked as resolved
@@ -109,6 +116,7 @@ packages/shared/src/types/index.ts (Updated - Added SOS types)
 ## API Endpoints
 
 ### 1. Trigger SOS
+
 ```
 POST /api/sos/trigger
 
@@ -142,6 +150,7 @@ Response:
 ```
 
 ### 2. Resolve SOS
+
 ```
 POST /api/sos/resolve
 
@@ -159,6 +168,7 @@ Response:
 ```
 
 ### 3. Get SOS Status
+
 ```
 GET /api/sos/status/<alert_id>
 
@@ -176,6 +186,7 @@ Response:
 ```
 
 ### 4. Get Active Alerts (Admin)
+
 ```
 GET /api/sos/active
 
@@ -193,6 +204,7 @@ Response:
 ## Dependencies Added
 
 ### Mobile
+
 ```json
 {
   "@react-native-async-storage/async-storage": "^1.21.0"
@@ -204,12 +216,14 @@ Run: `pnpm install` in `packages/mobile`
 ## How to Use
 
 ### 1. Install Dependencies
+
 ```bash
 cd packages/mobile
 pnpm install
 ```
 
 ### 2. Test SOS Locally
+
 ```bash
 # Terminal 1: Start backend
 cd packages/backend
@@ -221,18 +235,21 @@ pnpm dev
 ```
 
 ### 3. Add Emergency Contact
+
 - In mobile app, navigate to "Emergency Contacts"
 - Tap "+ Add Emergency Contact"
 - Enter name, phone number, relationship
 - Tap "Add Contact"
 
 ### 4. Trigger SOS
+
 - Return to Map Screen
 - Tap large red SOS button (bottom-right)
 - Confirm emergency alert
 - Modal shows active status
 
 ### 5. Cancel SOS
+
 - While in active alert modal
 - Tap "Cancel SOS"
 - Confirm cancellation
@@ -297,16 +314,19 @@ pnpm dev
 ## Troubleshooting
 
 ### SOS button doesn't trigger
+
 - Check if emergency contacts are added
 - Verify location permission is granted
 - Check backend is running on port 5000
 
 ### Backend doesn't receive alert
+
 - Verify CORS is enabled in Flask
 - Check network connectivity
 - Review backend logs for errors
 
 ### Modal doesn't show after triggering
+
 - Verify SOSContext is properly wrapped
 - Check React Navigation integration
 - Review console for context errors
@@ -407,6 +427,7 @@ def send_push_alert(device_token, location, incident_type):
 ## Support
 
 For issues or questions:
+
 1. Check the logs in mobile app (React Native debugger)
 2. Check backend logs in terminal
 3. Review network requests in console

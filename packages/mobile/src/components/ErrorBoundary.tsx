@@ -1,6 +1,12 @@
-import React, { PropsWithChildren, ErrorInfo } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
-import { colors, spacing, borderRadius } from '@safeher/shared/theme';
+import React, { PropsWithChildren, ErrorInfo } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+} from "react-native";
+import { colors, spacing, borderRadius } from "@safeher/shared/theme";
 
 interface Props extends PropsWithChildren {}
 
@@ -25,7 +31,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('ErrorBoundary caught error:', error, errorInfo);
+    console.error("ErrorBoundary caught error:", error, errorInfo);
     this.setState({
       error,
       errorInfo,
@@ -54,7 +60,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               <View style={styles.errorBox}>
                 <Text style={styles.errorLabel}>Error Details:</Text>
                 <Text style={styles.errorMessage}>
-                  {this.state.error?.message || 'Unknown error'}
+                  {this.state.error?.message || "Unknown error"}
                 </Text>
 
                 {__DEV__ && this.state.errorInfo && (
@@ -87,27 +93,27 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     padding: spacing.lg,
   },
   content: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   title: {
     fontSize: 24,
-    fontWeight: '700',
+    fontWeight: "700",
     color: colors.error,
     marginBottom: spacing.md,
-    textAlign: 'center',
+    textAlign: "center",
   },
   subtitle: {
     fontSize: 16,
     color: colors.textSecondary,
     marginBottom: spacing.lg,
-    textAlign: 'center',
+    textAlign: "center",
   },
   errorBox: {
-    width: '100%',
+    width: "100%",
     padding: spacing.md,
     backgroundColor: colors.errorContainer,
     borderRadius: borderRadius.md,
@@ -117,21 +123,21 @@ const styles = StyleSheet.create({
   },
   errorLabel: {
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: "600",
     color: colors.errorDark,
     marginBottom: spacing.sm,
   },
   errorMessage: {
     fontSize: 14,
     color: colors.errorDark,
-    fontFamily: 'monospace',
+    fontFamily: "monospace",
     lineHeight: 20,
   },
   debugInfo: {
     fontSize: 11,
     color: colors.errorDark,
     marginTop: spacing.md,
-    fontFamily: 'monospace',
+    fontFamily: "monospace",
     lineHeight: 16,
   },
   retryButton: {
@@ -139,12 +145,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     backgroundColor: colors.primary,
     borderRadius: borderRadius.md,
-    width: '100%',
-    alignItems: 'center',
+    width: "100%",
+    alignItems: "center",
   },
   retryButtonText: {
     color: colors.onPrimary,
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });

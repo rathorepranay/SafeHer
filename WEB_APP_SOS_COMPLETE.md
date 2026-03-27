@@ -30,36 +30,39 @@ The SafeHer web application now has **fully functioning emergency SOS** with rea
 
 ## Files Created
 
-| File | Purpose |
-|------|---------|
-| `src/services/sos.js` | API service to backend |
-| `src/context/SOSContext.jsx` | Global SOS state |
-| `src/hooks/useSOS.js` | Custom hook for context |
+| File                          | Purpose                  |
+| ----------------------------- | ------------------------ |
+| `src/services/sos.js`         | API service to backend   |
+| `src/context/SOSContext.jsx`  | Global SOS state         |
+| `src/hooks/useSOS.js`         | Custom hook for context  |
 | `src/components/SOSModal.jsx` | SOS modal UI (300 lines) |
-| `WEB_SOS_INTEGRATION.md` | Detailed documentation |
+| `WEB_SOS_INTEGRATION.md`      | Detailed documentation   |
 
 ## Files Updated
 
-| File | Changes |
-|------|---------|
-| `src/App.jsx` | Added `<SOSProvider>` wrapper |
+| File                              | Changes                              |
+| --------------------------------- | ------------------------------------ |
+| `src/App.jsx`                     | Added `<SOSProvider>` wrapper        |
 | `src/components/MapContainer.jsx` | Added SOS button + modal integration |
-| `package.json` | Added `react-router-dom` dep |
+| `package.json`                    | Added `react-router-dom` dep         |
 
 ## Quick Start
 
 ### 1. Install Dependencies
+
 ```bash
 cd packages/web
 pnpm install
 ```
 
 ### 2. Start Dev Server
+
 ```bash
 pnpm dev
 ```
 
 ### 3. Test SOS Flow
+
 - Click red 🆘 button (bottom-right)
 - Add emergency contact: `+91XXXXXXXXXX`
 - Trigger SOS
@@ -130,6 +133,7 @@ User can click "Resolve SOS" when safe
 ## Data Storage
 
 **Web uses browser localStorage:**
+
 ```javascript
 // Saved Contacts
 localStorage['@safeher_emergency_contacts_web'] = [
@@ -151,6 +155,7 @@ localStorage['@safeher_active_sos_web'] = {
 ## API Integration
 
 **Same backend endpoints used:**
+
 ```
 POST /api/sos/trigger
   Request: { location, incidentType, message, emergencyContacts }
@@ -166,13 +171,13 @@ GET /api/sos/status/<alertId>
 
 ## Differences from Mobile
 
-| Aspect | Mobile | Web |
-|--------|--------|-----|
-| **Storage** | AsyncStorage | localStorage |
-| **State** | Custom hooks | Context + Provider |
-| **Modal** | Inline in screen | Overlay modal |
-| **Location** | GPS sensor | Browser geolocation |
-| **Background** | Can run in background | Foreground only |
+| Aspect         | Mobile                | Web                 |
+| -------------- | --------------------- | ------------------- |
+| **Storage**    | AsyncStorage          | localStorage        |
+| **State**      | Custom hooks          | Context + Provider  |
+| **Modal**      | Inline in screen      | Overlay modal       |
+| **Location**   | GPS sensor            | Browser geolocation |
+| **Background** | Can run in background | Foreground only     |
 
 ## Testing Checklist
 
@@ -192,19 +197,23 @@ GET /api/sos/status/<alertId>
 ## Common Issues & Solutions
 
 ### "SMS service not configured"
+
 - Check backend `.env` has Twilio credentials
 - Restart Flask server
 
 ### SMS not received
+
 - Verify phone number format: `+91XXXXXXXXXX`
 - Check Twilio account has credits
 - Verify recipient is in Twilio verified list (trial)
 
 ### Modal won't open
+
 - Check browser console for errors
 - Verify SOSProvider is in App.jsx
 
 ### Contacts not saving
+
 - Check browser localStorage is enabled
 - Check browser dev tools → Application → localStorage
 
@@ -247,6 +256,7 @@ GET /api/sos/status/<alertId>
 ## Summary
 
 ✅ **Completed**: Full SOS integration for web app
+
 - Emergency contact management
 - Real-time SMS via Twilio
 - Clean, intuitive modal UI

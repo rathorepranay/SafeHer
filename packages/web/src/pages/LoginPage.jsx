@@ -2,18 +2,18 @@
  * Login page for SafeHer web app
  */
 
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import './AuthPages.css';
+import React, { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import "./AuthPages.css";
 
 export function LoginPage() {
   const navigate = useNavigate();
   const { login, isLoading, error: authError, clearError } = useAuth();
 
   const [formData, setFormData] = useState({
-    phone: '',
-    password: '',
+    phone: "",
+    password: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -26,15 +26,15 @@ export function LoginPage() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
     // Clear error for this field
     if (errors[name]) {
-      setErrors(prev => ({
+      setErrors((prev) => ({
         ...prev,
-        [name]: '',
+        [name]: "",
       }));
     }
   };
@@ -43,13 +43,13 @@ export function LoginPage() {
     const newErrors = {};
 
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone number is required';
+      newErrors.phone = "Phone number is required";
     } else if (!validatePhone(formData.phone)) {
-      newErrors.phone = 'Invalid phone format (10 digits, starts with 6-9)';
+      newErrors.phone = "Invalid phone format (10 digits, starts with 6-9)";
     }
 
     if (!formData.password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = "Password is required";
     }
 
     setErrors(newErrors);
@@ -67,7 +67,7 @@ export function LoginPage() {
 
     try {
       await login(formData.phone, formData.password);
-      navigate('/map');
+      navigate("/map");
     } catch (error) {
       setServerError(error.message);
     }
@@ -85,9 +85,7 @@ export function LoginPage() {
           <h2>Login</h2>
 
           {(serverError || authError) && (
-            <div className="error-message">
-              {serverError || authError}
-            </div>
+            <div className="error-message">{serverError || authError}</div>
           )}
 
           <div className="form-group">
@@ -102,7 +100,9 @@ export function LoginPage() {
               maxLength="10"
               disabled={isLoading}
             />
-            {errors.phone && <span className="field-error">{errors.phone}</span>}
+            {errors.phone && (
+              <span className="field-error">{errors.phone}</span>
+            )}
           </div>
 
           <div className="form-group">
@@ -116,18 +116,19 @@ export function LoginPage() {
               placeholder="Enter your password"
               disabled={isLoading}
             />
-            {errors.password && <span className="field-error">{errors.password}</span>}
+            {errors.password && (
+              <span className="field-error">{errors.password}</span>
+            )}
           </div>
 
           <button type="submit" className="btn-primary" disabled={isLoading}>
-            {isLoading ? 'Logging in...' : 'Login'}
+            {isLoading ? "Logging in..." : "Login"}
           </button>
         </form>
 
         <div className="auth-footer">
           <p>
-            Don't have an account?{' '}
-            <Link to="/register">Register here</Link>
+            Don't have an account? <Link to="/register">Register here</Link>
           </p>
         </div>
       </div>

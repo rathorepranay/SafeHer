@@ -3,8 +3,8 @@
  * Provides global auth state and methods
  */
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import * as authService from '../services/auth';
+import React, { createContext, useContext, useState, useEffect } from "react";
+import * as authService from "../services/auth";
 
 /**
  * Auth context type definition
@@ -53,7 +53,7 @@ export function AuthProvider({ children }) {
       setUser(response.user);
       return response;
     } catch (err) {
-      const errorMsg = err.message || 'Login failed';
+      const errorMsg = err.message || "Login failed";
       setError(errorMsg);
       throw err;
     } finally {
@@ -71,7 +71,7 @@ export function AuthProvider({ children }) {
       setUser(response.user);
       return response;
     } catch (err) {
-      const errorMsg = err.message || 'Registration failed';
+      const errorMsg = err.message || "Registration failed";
       setError(errorMsg);
       throw err;
     } finally {
@@ -102,11 +102,7 @@ export function AuthProvider({ children }) {
     clearError,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 /**
@@ -115,7 +111,7 @@ export function AuthProvider({ children }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
+    throw new Error("useAuth must be used within AuthProvider");
   }
   return context;
 }
